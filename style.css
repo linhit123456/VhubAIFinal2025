@@ -840,6 +840,17 @@ html {
   font-weight: 800;
 }
 
+/* Types Sections */
+#model-simple-types h2,
+#denture-types h2,
+#cb-types h2 {
+  text-align: center;
+  margin-bottom: 48px;
+  font-size: 48px;
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -2068,6 +2079,7 @@ html {
   margin-bottom: 20px;
   color: var(--text-primary);
   letter-spacing: -0.02em;
+  
 }
 
 .section-subtitle {
