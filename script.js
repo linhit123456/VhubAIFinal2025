@@ -1829,23 +1829,45 @@ function hideOrderCompletePopup() {
 }
 
 function orderNewCase() {
+    // Get current product type and category before clearing sessionStorage
+    const isModelOrder = sessionStorage.getItem('isModelOrder') === 'true';
+    const currentProduct = sessionStorage.getItem('currentProduct');
+    
+    // Determine which product category page to navigate to
+    let targetSection = 'product-categories'; // default
+    
+    if (isModelOrder) {
+        // Model products
+        targetSection = 'model-simple-types';
+    } else if (currentProduct) {
+        // Night Guard products: occlusal, bite-plane, michigan
+        const nightGuardProducts = ['occlusal', 'bite-plane', 'michigan'];
+        
+        if (nightGuardProducts.includes(currentProduct)) {
+            targetSection = 'night-guard-products';
+        }
+        // Add more mappings for other product categories as needed
+        // denture products would go to 'denture-types'
+        // crown & bridge products would go to 'cb-types'
+    }
+    
     // Hide the order complete popup
     hideOrderCompletePopup();
     
     // Clear session storage to reset the form
     sessionStorage.clear();
     
-    // Navigate to product categories
+    // Navigate to the appropriate product type section
     setTimeout(() => {
-        showSectionWithHistory('product-categories');
+        showSectionWithHistory(targetSection);
     }, 600);
 }
 
 async function finalDownloadAndClose() {
     console.log('=== finalDownloadAndClose START ===');
 
-    // Close popup immediately when download button is clicked
-    hideOrderCompletePopup();
+    // DON'T close popup - let user click close button manually
+    // hideOrderCompletePopup();
 
     try {
         // Create a new JSZip instance
