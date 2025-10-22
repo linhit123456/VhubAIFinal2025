@@ -1723,11 +1723,16 @@
             DOWNLOAD!</div>
         </div>
 
-        <div class="popup-actions" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+        <div class="popup-actions" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
           <button class="popup-btn primary" onclick="finalDownloadAndClose()"
             style="background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
             <i class="fas fa-download"></i>
             Download and Close
+          </button>
+          <button class="popup-btn primary" onclick="orderNewCase()"
+            style="background: linear-gradient(135deg, #006D77, #00B4D8); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
+            <i class="fas fa-plus-circle"></i>
+            Order New Case
           </button>
           <button class="popup-btn secondary" onclick="hideOrderCompletePopup()"
             style="background: #f8f9fa; color: #6c757d; border: 1px solid #dee2e6; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">

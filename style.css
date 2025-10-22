@@ -844,7 +844,8 @@ html {
 #model-simple-types h2,
 #denture-types h2,
 #cb-types h2,
-#night-guard-products h2 {
+#night-guard-products h2,
+#product-categories h2 {
   text-align: center;
   margin-bottom: 48px;
   font-size: 48px;

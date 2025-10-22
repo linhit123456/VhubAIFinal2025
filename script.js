@@ -1828,6 +1828,19 @@ function hideOrderCompletePopup() {
     }
 }
 
+function orderNewCase() {
+    // Hide the order complete popup
+    hideOrderCompletePopup();
+    
+    // Clear session storage to reset the form
+    sessionStorage.clear();
+    
+    // Navigate to product categories
+    setTimeout(() => {
+        showSectionWithHistory('product-categories');
+    }, 600);
+}
+
 async function finalDownloadAndClose() {
     console.log('=== finalDownloadAndClose START ===');
 
