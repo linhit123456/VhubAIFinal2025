@@ -975,10 +975,15 @@ html {
 }
 
 .form-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
   margin-bottom: 32px;
+}
+
+.form-header h2 {
+  text-align: center;
+  font-size: 48px;
+  color: var(--text-primary);
+  font-weight: 800;
+  margin-bottom: 16px;
 }
 
 .back-btn {
@@ -1038,6 +1043,7 @@ html {
   color: var(--text-primary);
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   font-size: 26px;
   font-weight: 700;
