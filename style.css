@@ -1021,6 +1021,27 @@ html {
   transform: translateY(0);
 }
 
+.coming-soon-button {
+  background: linear-gradient(90deg, #95a5a6 0%, #7f8c8d 100%);
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: not-allowed;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(149, 165, 166, 0.4);
+  width: 100%;
+  margin-top: 16px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.coming-soon-button:hover {
+  opacity: 0.9;
+}
+
 
 /* Product Form */
 #product-form {
