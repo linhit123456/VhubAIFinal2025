@@ -2783,6 +2783,17 @@ function resetOrderForm() {
     // Reset current product and model type variables
     window.isReviewingModel = false;
 
+    // Reset all text input fields (emboss/deboss, etc.)
+    const embossInput = document.getElementById('text-emboss-input');
+    const debossInput = document.getElementById('text-deboss-input');
+    if (embossInput) embossInput.value = '';
+    if (debossInput) debossInput.value = '';
+
+    // Reset all custom text inputs in the form
+    document.querySelectorAll('.custom-text-input').forEach(input => {
+        input.value = '';
+    });
+
     // Reset file inputs and status
     document.querySelectorAll('.file-input').forEach(input => input.value = '');
     document.querySelectorAll('.upload-status').forEach(status => {
