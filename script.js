@@ -614,12 +614,12 @@ function resetAllParametersToDefault() {
     if (currentProduct) {
         updateParametersForProduct(currentProduct);
     }
-    
+
     // Reset Model parameters if they exist
     if (currentModelType) {
         updateParametersForModel(currentModelType);
     }
-    
+
     // If no product selected, reset to default occlusal
     if (!currentProduct && !currentModelType) {
         updateParametersForProduct('occlusal');
@@ -1849,17 +1849,17 @@ function orderNewCase() {
     // Get current product type and category before clearing sessionStorage
     const isModelOrder = sessionStorage.getItem('isModelOrder') === 'true';
     const currentProduct = sessionStorage.getItem('currentProduct');
-    
+
     // Determine which product category page to navigate to
     let targetSection = 'product-categories'; // default
-    
+
     if (isModelOrder) {
         // Model products
         targetSection = 'model-simple-types';
     } else if (currentProduct) {
         // Night Guard products: occlusal, bite-plane, michigan
         const nightGuardProducts = ['occlusal', 'bite-plane', 'michigan'];
-        
+
         if (nightGuardProducts.includes(currentProduct)) {
             targetSection = 'night-guard-products';
         }
@@ -1867,16 +1867,16 @@ function orderNewCase() {
         // denture products would go to 'denture-types'
         // crown & bridge products would go to 'cb-types'
     }
-    
+
     // Hide the order complete popup
     hideOrderCompletePopup();
-    
+
     // Clear session storage to reset the form
     sessionStorage.clear();
-    
+
     // Reset all form data and parameters
     resetOrderForm();
-    
+
     // Navigate to the appropriate product type section
     setTimeout(() => {
         showSectionWithHistory(targetSection);
@@ -2446,10 +2446,10 @@ function populateModelOrderReview() {
     const productDescription = document.getElementById('review-product-description');
 
     if (productImage) {
-        productImage.src = productImages[selectedModelType] || 'attached_assets/1.png';
+        productImage.src = productImages[selectedModelType] || 'attached_assets/Model.png';
         productImage.alt = productNames[selectedModelType] || 'Model';
         productImage.onerror = function() {
-            this.src = 'attached_assets/1.png';
+            this.src = 'attached_assets/Model.png';
         };
     }
 
@@ -2764,10 +2764,10 @@ function startNewOrder() {
     // Determine which product category the user was working with
     const wasNightGuard = currentProduct && (currentProduct === 'occlusal' || currentProduct === 'bite-plane' || currentProduct === 'michigan');
     const wasModel = currentModelType && (currentModelType === 'full-arch' || currentModelType === 'quadrant');
-    
+
     // Reset the form and clear all order data
     resetOrderForm();
-    
+
     // Navigate to the appropriate product type selection screen
     if (wasNightGuard) {
         showSection('night-guard-products');
