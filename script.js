@@ -2741,13 +2741,25 @@ function showProcessingNotification() {
 }
 
 function startNewOrder() {
-    // Reset the form and go back to products
+    // Determine which product category the user was working with
+    const wasNightGuard = currentProduct && (currentProduct === 'occlusal' || currentProduct === 'bite-plane' || currentProduct === 'michigan');
+    const wasModel = currentModelType && (currentModelType === 'full-arch' || currentModelType === 'quadrant');
+    
+    // Reset the form and clear all order data
     resetOrderForm();
-    showSection('products');
+    
+    // Navigate to the appropriate product type selection screen
+    if (wasNightGuard) {
+        showSection('night-guard-products');
+    } else if (wasModel) {
+        showSection('model-simple-types');
+    } else {
+        showSection('product-categories');
+    }
 }
 
 function resetOrderForm() {
-    // Reset uploaded files
+    // Reset uploaded files for Night Guard
     uploadedFiles = {
         upper: null,
         lower: null,
@@ -2755,6 +2767,21 @@ function resetOrderForm() {
         preop: null,
         provisional: null
     };
+
+    // Reset uploaded files for Model
+    uploadedModelFiles = {
+        upper: null,
+        lower: null,
+        bite: null,
+        preop: null,
+        provisional: null
+    };
+
+    // Clear session storage to remove all previous order data
+    sessionStorage.clear();
+
+    // Reset current product and model type variables
+    window.isReviewingModel = false;
 
     // Reset file inputs and status
     document.querySelectorAll('.file-input').forEach(input => input.value = '');
