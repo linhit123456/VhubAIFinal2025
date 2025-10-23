@@ -609,6 +609,23 @@ function submitModelSimpleOrder() {
     showModelOrderReview();
 }
 
+function resetAllParametersToDefault() {
+    // Reset Night Guard parameters if they exist
+    if (currentProduct) {
+        updateParametersForProduct(currentProduct);
+    }
+    
+    // Reset Model parameters if they exist
+    if (currentModelType) {
+        updateParametersForModel(currentModelType);
+    }
+    
+    // If no product selected, reset to default occlusal
+    if (!currentProduct && !currentModelType) {
+        updateParametersForProduct('occlusal');
+    }
+}
+
 function updateParametersForProduct(productType) {
     const parameterConfigs = {
         'occlusal': {
@@ -2793,6 +2810,9 @@ function resetOrderForm() {
     document.querySelectorAll('.custom-text-input').forEach(input => {
         input.value = '';
     });
+
+    // Reset all parameters/sliders to default values
+    resetAllParametersToDefault();
 
     // Reset file inputs and status
     document.querySelectorAll('.file-input').forEach(input => input.value = '');
