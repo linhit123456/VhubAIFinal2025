@@ -1874,6 +1874,9 @@ function orderNewCase() {
     // Clear session storage to reset the form
     sessionStorage.clear();
     
+    // Reset all form data and parameters
+    resetOrderForm();
+    
     // Navigate to the appropriate product type section
     setTimeout(() => {
         showSectionWithHistory(targetSection);
