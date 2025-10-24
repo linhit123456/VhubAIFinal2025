@@ -27,7 +27,7 @@ function goBack(fallbackSection = 'home') {
 
 // Image rotation functionality
 function initializeImageRotation() {
-    const images = ['Occlusal.png', 'Bite plane.png', 'Michigan.png', 'Model.png'];
+    const images = ['Occlusal.png', 'Bite plane.png', 'Michigan.png', 'Model.png', 'Denture.png', 'All On X.png', 'Full contour.png', 'chrome.png', 'Flipper.png', 'Cantilever bridge.png', '2D Smile Design.jpg', '2 units bridge.png', '3 units bridge.png', 'Maryland bridge.png', 'Waxup.png', 'Zirconia Coping.png'];
     const imageElement = document.getElementById('rotating-hero-image');
     let currentIndex = 0;
 

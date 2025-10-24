@@ -2104,7 +2104,7 @@ html {
 
 .form-actions {
   text-align: center;
-  margin-top: 32px;
+  margin-top: 10px;
 }
 
 .submit-btn {
@@ -2238,7 +2238,7 @@ html {
   margin-bottom: 20px;
   color: var(--text-primary);
   letter-spacing: -0.02em;
-  
+
 }
 
 .section-subtitle {
@@ -4745,7 +4745,7 @@ html {
   }
 
   .form-actions {
-    padding: 5px 10px;
+    padding: 5px 5px;
   }
 }
 
