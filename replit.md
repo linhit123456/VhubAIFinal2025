@@ -177,3 +177,46 @@ Contact information is hardcoded in HTML, suggesting single-tenant architecture 
 - Core to theming system
 - Requires modern browser support
 - No fallback strategy visible in code
+
+## Recent Changes
+
+### October 24, 2025 - Product Card Structure Improvements
+
+**Fixed Product Card HTML Structure:**
+
+All product cards across the application now have consistent and proper HTML structure. The following issues were resolved:
+
+1. **Crown & Bridge Section (cb-types):**
+   - Fixed MARYLAND BRIDGE card - added missing "Coming Soon" button
+   - Fixed CANTILEVER BRIDGE card - corrected broken HTML structure and added "Coming Soon" button
+   - Fixed COPING card - corrected HTML structure and added "Coming Soon" button
+   - Updated alt text for COPING image from "Cantilever" to "Coping"
+
+2. **Product Categories Section:**
+   - Added "Coming Soon" buttons to SMILE DESIGN, WAXUP, and IMPLANT cards for consistency
+   - All cards now follow the same structure pattern
+
+3. **Night Guard Products Section:**
+   - Removed empty `product-header` div from OCCLUSAL NIGHT GUARD card
+   - Cleaned up unnecessary HTML structure
+
+**Product Card Structure Pattern:**
+All product cards now consistently follow this structure:
+```html
+<div class="product-card" [optional onclick]>
+  <span class="product-category">Category Name</span>
+  <div class="product-image-wrapper">
+    <img src="..." alt="..." class="product-icon">
+  </div>
+  <h3 class="product-name">PRODUCT NAME</h3>
+  <p class="product-description">Description text</p>
+  <span class="product-price-badge">Price or "COMING SOON"</span>
+  <button class="select-product-button|coming-soon-button">Button Text</button>
+</div>
+```
+
+**Impact:**
+- Improved visual consistency across all product sections
+- Fixed layout issues caused by missing or malformed HTML elements
+- Enhanced user experience with proper button states for all products
+- Ensured all interactive elements are accessible and functional
