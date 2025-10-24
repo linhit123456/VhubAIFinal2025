@@ -413,10 +413,6 @@ function toggleCustomIdInput() {
     }
 }
 
-function initializeUploadCheckboxes() {
-    // This function is no longer needed since we removed checkboxes from upload areas
-    // Keeping it as a no-op to avoid breaking any references
-}
 
 function showProductForm(productType) {
     // Ensure currentProduct is set globally AND in sessionStorage for persistence
@@ -1360,15 +1356,6 @@ function initializeFormHandlers() {
     });
 }
 
-function initializeUploadHandlers() {
-    // This functionality is now handled by initializeFileUploads()
-    // Keeping this as a no-op to avoid breaking references
-}
-
-function updateUploadCount() {
-    // This functionality is now handled by updateUploadSummary() and updateModelUploadSummary()
-    // Keeping this as a no-op to avoid breaking references
-}
 
 function initializeBackToTop() {
     const backToTopButtons = document.querySelectorAll('.back-to-top');
@@ -1452,80 +1439,6 @@ function handleSignup() {
     alert('Account created successfully!');
 }
 
-// Form functionality
-function toggleCustomIdInput() {
-    const select = document.getElementById('idTagSelect');
-    const patientContainer = document.getElementById('patientIdContainer');
-    const caseContainer = document.getElementById('caseNumberContainer');
-    const customContainer = document.getElementById('customIdContainer');
-
-    if (select && patientContainer && caseContainer && customContainer) {
-        // Hide all containers first
-        patientContainer.style.display = 'none';
-        caseContainer.style.display = 'none';
-        customContainer.style.display = 'none';
-
-        // Show relevant container based on selection
-        const value = select.value;
-        if (value === 'patient-id') {
-            patientContainer.style.display = 'block';
-        } else if (value === 'case-number') {
-            caseContainer.style.display = 'block';
-        } else if (value === 'custom') {
-            customContainer.style.display = 'block';
-        }
-    }
-}
-
-function updateBoundaryOptions() {
-    const dropdown = document.getElementById('boundary-type-dropdown');
-    const subgingivalContainer = document.getElementById('subgingival-container');
-    const equigingivalContainer = document.getElementById('equigingival-container');
-    const supragingivalContainer = document.getElementById('supragingival-container');
-
-    if (dropdown && subgingivalContainer && equigingivalContainer && supragingivalContainer) {
-        // Hide all containers
-        subgingivalContainer.style.display = 'none';
-        equigingivalContainer.style.display = 'none';
-        supragingivalContainer.style.display = 'none';
-
-        // Show relevant container
-        const value = dropdown.value;
-        if (value === 'subgingival') {
-            subgingivalContainer.style.display = 'block';
-        } else if (value === 'equigingival') {
-            equigingivalContainer.style.display = 'block';
-        } else if (value === 'supragingival') {
-            supragingivalContainer.style.display = 'block';
-        }
-    }
-}
-
-// Order management
-function submitOrder() {
-    // Show order review modal
-    showOrderReview();
-}
-
-function showOrderReview() {
-    const modal = document.getElementById('order-review-overlay');
-    if (modal) {
-        modal.classList.add('active');
-        populateOrderReview();
-    }
-}
-
-function closeOrderReview() {
-    const modal = document.getElementById('order-review-overlay');
-    if (modal) {
-        modal.classList.remove('active');
-    }
-}
-
-function populateOrderReview() {
-    // This would populate the review modal with form data
-    // Implementation depends on form structure
-}
 
 function editOrder() {
     closeOrderReview();
@@ -3042,29 +2955,6 @@ function toggleMobileNav() {
     }
 }
 
-// Scroll to top function
-function scrollToTop() {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-}
-
-// Back to top functionality
-function initializeBackToTop() {
-    const backToTopButtons = document.querySelectorAll('.back-to-top');
-
-    window.addEventListener('scroll', () => {
-        backToTopButtons.forEach(btn => {
-            if (window.scrollY > 300) {
-                btn.classList.add('show');
-            } else {
-                btn.classList.remove('show');
-            }
-        });
-    });
-}
-
 // Enhanced mobile navigation
 function initializeMobileNavigation() {
     const navbar = document.querySelector('.navbar');
@@ -3108,28 +2998,3 @@ function updateNavbarForLoggedInUser(email) {
     console.log('User logged in:', email);
 }
 
-// FAQ Functionality
-function initializeFAQ() {
-    const faqItems = document.querySelectorAll('.faq-item');
-
-    faqItems.forEach(item => {
-        const question = item.querySelector('.faq-question');
-
-        if (question) {
-            question.addEventListener('click', function() {
-                // Toggle active state
-                item.classList.toggle('active');
-
-                // Close other FAQ items (optional - for accordion behavior)
-                // Uncomment the lines below if you want only one FAQ open at a time
-                /*
-                faqItems.forEach(otherItem => {
-                    if (otherItem !== item) {
-                        otherItem.classList.remove('active');
-                    }
-                });
-                */
-            });
-        }
-    });
-}

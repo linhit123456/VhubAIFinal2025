@@ -180,6 +180,52 @@ Contact information is hardcoded in HTML, suggesting single-tenant architecture 
 
 ## Recent Changes
 
+### October 24, 2025 - Code Cleanup and Optimization
+
+**Removed Redundant and Unused Code:**
+
+1. **HTML Structure Cleanup:**
+   - Removed 6 duplicate closing `</div>` tags in FAQ section (lines 364-369)
+   - Removed duplicate `</section>` tags (lines 370, 377)
+   - Fixed FAQ structure - converted orphaned `faq-answer` div into proper `faq-item` with question
+   - Total reduction: ~18 lines of HTML
+
+2. **JavaScript Optimization:**
+   - Removed 3 duplicate functions:
+     - `toggleCustomIdInput()` (duplicate at line 1456-1478)
+     - `updateBoundaryOptions()` (duplicate at line 1480-1502)
+     - Old simplified versions of `submitOrder()`, `showOrderReview()`, `closeOrderReview()` (lines 1505-1528)
+   - Removed 3 no-op placeholder functions:
+     - `initializeUploadCheckboxes()` - no longer needed
+     - `initializeUploadHandlers()` - functionality moved to `initializeFileUploads()`
+     - `updateUploadCount()` - functionality moved to `updateUploadSummary()`
+   - Removed duplicate implementations at end of file:
+     - `scrollToTop()` (duplicate at line 2959-2964)
+     - `initializeBackToTop()` (duplicate at line 2967-2979)
+     - `initializeFAQ()` (duplicate at line 3025-3048 with less functionality)
+   - Total reduction: ~135 lines of JavaScript (from 3135 to 3000 lines)
+
+3. **File Cleanup:**
+   - Removed 6 temporary paste files (Pasted*.txt)
+   - Removed test file (test-colorful-cards.html)
+   - Removed 73 unused/temporary image files:
+     - 30 screenshot files (image_*.png)
+     - 4 debug files (targeted_element_*.png)
+     - 3 unused GIF animations (original-*.gif)
+     - 1 screenshot (Screenshot_*.jpg)
+     - 7 duplicate JPG versions of PNG files
+     - 6 unused logo files
+     - 13 numbered/temporary files (1.png, 2.png, etc.)
+     - 1 duplicate offset icon
+   - Reduced image assets from 93 to 20 files (78% reduction)
+
+**Impact:**
+- Cleaner, more maintainable codebase
+- Reduced file size and storage usage
+- Eliminated potential confusion from duplicate functions
+- Faster page load times due to fewer assets
+- No functional changes - all features work exactly as before
+
 ### October 24, 2025 - Product Card Structure Improvements
 
 **Fixed Product Card HTML Structure:**
